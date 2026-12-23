@@ -1,7 +1,7 @@
 package com.codeb.ims.config;
 
 import com.codeb.ims.security.CustomUserDetailsService;
-
+import org.springframework.beans.factory.annotation.Value;
 import java.util.List;
 
 import org.springframework.context.annotation.Bean;
@@ -27,6 +27,9 @@ public class SecurityConfig {
     private final CustomUserDetailsService userDetailsService;
     private final PasswordEncoder passwordEncoder;
 
+    @Value("${app.frontend-url}")
+private String frontendUrl;
+
     public SecurityConfig(
             CustomUserDetailsService userDetailsService,
             PasswordEncoder passwordEncoder) {
@@ -49,31 +52,32 @@ public class SecurityConfig {
             throws Exception {
         return configuration.getAuthenticationManager();
     }
-
     @Bean
-    public CorsConfigurationSource corsConfigurationSource() {
+public CorsConfigurationSource corsConfigurationSource() {
 
-        CorsConfiguration configuration = new CorsConfiguration();
+    CorsConfiguration configuration = new CorsConfiguration();
 
-        configuration.setAllowedOrigins(
-                List.of("http://localhost:5173")
-        );
+    configuration.setAllowedOrigins(
+        List.of(frontendUrl)
+    );
 
-        configuration.setAllowedMethods(
-                List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
-        );
+    configuration.setAllowedMethods(
+        List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
+    );
 
-        configuration.setAllowedHeaders(List.of("*"));
+    configuration.setAllowedHeaders(
+        List.of("*")
+    );
 
-        configuration.setAllowCredentials(true);
+    configuration.setAllowCredentials(true);
 
-        UrlBasedCorsConfigurationSource source =
-                new UrlBasedCorsConfigurationSource();
+    UrlBasedCorsConfigurationSource source =
+        new UrlBasedCorsConfigurationSource();
 
-        source.registerCorsConfiguration("/**", configuration);
+    source.registerCorsConfiguration("/**", configuration);
 
-        return source;
-    }
+    return source;
+}
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http)
