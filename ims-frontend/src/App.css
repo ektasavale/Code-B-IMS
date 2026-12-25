@@ -272,3 +272,87 @@ button {
         padding: 20px;
     }
 }
+
+/* Group Management */
+
+.groups-navigation-button {
+    margin: 18px 0;
+    padding: 12px 20px;
+    background: #172554;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-weight: 600;
+}
+
+.groups-navigation-button:hover {
+    background: #2563eb;
+}
+
+.groups-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 22px;
+}
+
+.groups-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 600px;
+}
+
+.groups-table th,
+.groups-table td {
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.groups-table th {
+    background: #f8fafc;
+    color: #172554;
+}
+
+.status-active,
+.status-inactive {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-inactive {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.group-actions {
+    white-space: nowrap;
+}
+
+.group-actions button {
+    padding: 7px 11px;
+    margin-right: 6px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    background: #2563eb;
+}
+
+.group-actions .deactivate-button {
+    background: #dc2626;
+}
+
+.group-actions .activate-button {
+    background: #16a34a;
+}
+
+.cancel-button {
+    background: #64748b !important;
+}

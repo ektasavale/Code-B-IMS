@@ -134,6 +134,13 @@ function Dashboard() {
                 {isAdmin ? (
                     <section className="admin-card">
                         <h2>Admin Panel</h2>
+                        <button
+                            type="button"
+                            onClick={() => navigate("/groups")}
+                            className="groups-navigation-button"
+                        >
+                            Manage Groups
+                        </button>
                         <p>Create new users and assign their roles.</p>
 
                         {message && (
