@@ -22,6 +22,13 @@ public class GroupService {
         return groupRepository.findAll();
     }
 
+    public List<Group> getActiveGroups() {
+        return groupRepository.findAll()
+                .stream()
+                .filter(group -> Boolean.TRUE.equals(group.getIsActive()))
+                .toList();
+    }
+
     public Group getGroupById(Integer id) {
         return groupRepository.findById(id)
                 .orElseThrow(() ->

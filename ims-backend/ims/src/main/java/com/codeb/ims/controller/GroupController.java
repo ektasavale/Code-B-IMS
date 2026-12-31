@@ -28,6 +28,11 @@ public class GroupController {
         return ResponseEntity.ok(groupService.getAllGroups());
     }
 
+    @GetMapping("/active")
+    public ResponseEntity<List<Group>> getActiveGroups() {
+        return ResponseEntity.ok(groupService.getActiveGroups());
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<Group> getGroupById(@PathVariable Integer id) {
         return ResponseEntity.ok(groupService.getGroupById(id));
@@ -74,6 +79,7 @@ public class GroupController {
 
         try {
             Group group = groupService.deactivateGroup(id);
+
             return ResponseEntity.ok(
                     Map.of(
                             "message", "Group deactivated successfully.",

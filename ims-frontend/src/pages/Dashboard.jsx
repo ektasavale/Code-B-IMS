@@ -141,6 +141,14 @@ function Dashboard() {
                         >
                             Manage Groups
                         </button>
+                        <button
+                            type="button"
+                            onClick={() => navigate("/chains")}
+                            className="groups-navigation-button"
+                        >
+                            Manage Chains / Companies
+                        </button>
+
                         <p>Create new users and assign their roles.</p>
 
                         {message && (
